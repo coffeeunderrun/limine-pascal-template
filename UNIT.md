@@ -114,15 +114,10 @@ Define the request macros prior to including `limine.inc` to request features:
 {$define LIMINE_REQUEST_MODULE}
 {$define LIMINE_REQUEST_MULTIPROCESSOR}
 {$define LIMINE_REQUEST_PAGING_MODE}
-{$define LIMINE_REQUEST_STACK_SIZE}
-```
-
-Not implemented yet:
-
-```pascal
-{$define LIMINE_REQUEST_RISCV_BSP_HART_ID}
+{$define LIMINE_REQUEST_RISCV_BSP_HARTID}
 {$define LIMINE_REQUEST_RSDP}
 {$define LIMINE_REQUEST_SMBIOS}
+{$define LIMINE_REQUEST_STACK_SIZE}
 ```
 
 ---
@@ -148,6 +143,9 @@ Available external names for requests:
 - `_limine_request_module`
 - `_limine_request_multiprocessor`
 - `_limine_request_paging_mode`
+- `_limine_request_riscv_bsp_hartid`
+- `_limine_request_rsdp`
+- `_limine_request_smbios`
 - `_limine_request_stack_size`
 
 Corresponding types for requests:
@@ -169,6 +167,9 @@ Corresponding types for requests:
 - `TLimineModuleRequest`
 - `TLimineMultiprocessorRequest`
 - `TLiminePagingModeRequest`
+- `TLimineRiscvBspHartIdRequest`
+- `TLimineRsdpRequest`
+- `TLimineSmbiosRequest`
 - `TLimineStackSizeRequest`
 
 Example definition for Framebuffer request:

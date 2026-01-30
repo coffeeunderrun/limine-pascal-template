@@ -422,6 +422,49 @@ type
     MinMode: QWord;
   end;
 
+{ ** RISC-V BSP Hart ID ***************************************************** }
+type
+  PLimineRiscvBspHartIdResponse = ^TLimineRiscvBspHartIdResponse;
+  TLimineRiscvBspHartIdResponse = record
+    Revision: QWord;
+    BspHartId: QWord;
+  end;
+
+  TLimineRiscvBspHartIdRequest = record
+    Id: array [0..3] of QWord;
+    Revision: QWord;
+    Response: PLimineRiscvBspHartIdResponse;
+  end;
+
+{ ** RSDP ******************************************************************* }
+type
+  PLimineRsdpResponse = ^TLimineRsdpResponse;
+  TLimineRsdpResponse = record
+    Revision: QWord;
+    Address: Pointer;
+  end;
+
+  TLimineRsdpRequest = record
+    Id: array [0..3] of QWord;
+    Revision: QWord;
+    Response: PLimineRsdpResponse;
+  end;
+
+{ ** SMBIOS ***************************************************************** }
+type
+  PLimineSmbiosResponse = ^TLimineSmbiosResponse;
+  TLimineSmbiosResponse = record
+    Revision: QWord;
+    Entry32: QWord;
+    Entry64: QWord;
+  end;
+
+  TLimineSmbiosRequest = record
+    Id: array [0..3] of QWord;
+    Revision: QWord;
+    Response: PLimineSmbiosResponse;
+  end;
+
 { ** Stack Size ************************************************************* }
 type
   PLimineStackSizeResponse = ^TLimineStackSizeResponse;

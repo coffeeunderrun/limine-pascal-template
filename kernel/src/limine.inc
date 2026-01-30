@@ -256,6 +256,33 @@ const
   ); export name '_limine_request_paging_mode';
 {$endif LIMINE_REQUEST_PAGING_MODE}
 
+{ ** RISC-V BSP Hart ID ***************************************************** }
+{$ifdef LIMINE_REQUEST_RISCV_BSP_HARTID}
+  LimineRequestRiscvBspHartId: TLimineRiscvBspHartIdRequest = (
+    Id: (LIMINE_COMMON_MAGIC, QWord($1369359F025525F9), QWord($2FF2A56178391BB6));
+    Revision: 0;
+    Response: nil;
+  ); export name '_limine_request_riscv_bsp_hartid';
+{$endif LIMINE_REQUEST_RISCV_BSP_HARTID}
+
+{ ** RSDP ******************************************************************* }
+{$ifdef LIMINE_REQUEST_RSDP}
+  LimineRequestRsdp: TLimineRsdpRequest = (
+    Id: (LIMINE_COMMON_MAGIC, QWord($C5E77B6B397E7B43), QWord($27637845ACCDCF3C));
+    Revision: 0;
+    Response: nil;
+  ); export name '_limine_request_rsdp';
+{$endif LIMINE_REQUEST_RSDP}
+
+{ ** SMBIOS ***************************************************************** }
+{$ifdef LIMINE_REQUEST_SMBIOS}
+  LimineRequestSmbios: TLimineSmbiosRequest = (
+    Id: (LIMINE_COMMON_MAGIC, QWord($9E9046F11E095391), QWord($AA4A520FEFBDE5EE));
+    Revision: 0;
+    Response: nil;
+  ); export name '_limine_request_smbios';
+{$endif LIMINE_REQUEST_SMBIOS}
+
 { ** Stack Size ************************************************************* }
 {$ifdef LIMINE_REQUEST_STACK_SIZE}
 {$ifdef LIMINE_STACK_SIZE}
