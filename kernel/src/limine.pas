@@ -34,10 +34,6 @@ type
   end;
   ALimineFile = array of TLimineFile;
 
-{ ** Base Revision ********************************************************** }
-var
-  LimineBaseRevision: array [0..3] of QWord; external name '_limine_request_base_revision';
-
 { ** Bootloader Info ******************************************************** }
 type
   PLimineBootloaderInfoResponse = ^TLimineBootloaderInfoResponse;
@@ -52,9 +48,6 @@ type
     Revision: QWord;
     Response: PLimineBootloaderInfoResponse;
   end;
-
-var
-  LimineBootloaderInfoRequest: TLimineBootloaderInfoRequest; external name '_limine_request_bootloader_info';
 
 { ** Bootloader Performance ************************************************* }
 type
@@ -72,9 +65,6 @@ type
     Response: PLimineBootloaderPerformanceResponse;
   end;
 
-var
-  LimineBootloaderPerformanceRequest: TLimineBootloaderPerformanceRequest; external name '_limine_request_bootloader_performance';
-
 { ** Date At Boot *********************************************************** }
 type
   PLimineDateAtBootResponse = ^TLimineDateAtBootResponse;
@@ -89,9 +79,6 @@ type
     Response: PLimineDateAtBootResponse;
   end;
 
-var
-  LimineDateAtBootRequest: TLimineDateAtBootRequest; external name '_limine_request_date_at_boot';
-
 { ** Device Tree Blob ******************************************************* }
 type
   PLimineDeviceTreeBlobResponse = ^TLimineDeviceTreeBlobResponse;
@@ -105,9 +92,6 @@ type
     Revision: QWord;
     Response: PLimineDeviceTreeBlobResponse;
   end;
-
-var
-  LimineDeviceTreeBlobRequest: TLimineDeviceTreeBlobRequest; external name '_limine_request_device_tree_blob';
 
 { ** EFI Memory Map ********************************************************* }
 type
@@ -126,9 +110,6 @@ type
     Response: PLimineEfiMemoryMapResponse;
   end;
 
-var
-  LimineEfiMemoryMapRequest: TLimineEfiMemoryMapRequest; external name '_limine_request_efi_memory_map';
-
 { ** EFI System Table ******************************************************* }
 type
   PLimineEfiSystemTableResponse = ^TLimineEfiSystemTableResponse;
@@ -143,9 +124,6 @@ type
     Response: PLimineEfiSystemTableResponse;
   end;
 
-var
-  LimineEfiSystemTableRequest: TLimineEfiSystemTableRequest; external name '_limine_request_efi_system_table';
-
 { ** Entry Point ************************************************************ }
 type
   PLimineEntryPointResponse = ^TLimineEntryPointResponse;
@@ -159,9 +137,6 @@ type
     Response: PLimineEntryPointResponse;
     Entry: Procedure;
   end;
-
-var
-  LimineEntryPointRequest: TLimineEntryPointRequest; external name '_limine_request_entry_point';
 
 { ** Executable Address Request ********************************************* }
 type
@@ -178,9 +153,6 @@ type
     Response: PLimineExecutableAddressResponse;
   end;
 
-var
-  LimineExecutableAddressRequest: TLimineExecutableAddressRequest; external name '_limine_request_executable_address';
-
 { ** Executable Command Line ************************************************ }
 type
   PLimineExecutableCommandLineResponse = ^TLimineExecutableCommandLineResponse;
@@ -195,9 +167,6 @@ type
     Response: PLimineExecutableCommandLineResponse;
   end;
 
-var
-  LimineExecutableCommandLineRequest: TLimineExecutableCommandLineRequest; external name '_limine_request_executable_command_line';
-
 { ** Executable File ******************************************************** }
 type
   PLimineExecutableFileResponse = ^TLimineExecutableFileResponse;
@@ -211,9 +180,6 @@ type
     Revision: QWord;
     Response: PLimineExecutableFileResponse;
   end;
-
-var
-  LimineExecutableFileRequest: TLimineExecutableFileRequest; external name '_limine_request_executable_file';
 
 { ** Firmware Type ********************************************************** }
 const
@@ -234,9 +200,6 @@ type
     Revision: QWord;
     Response: PLimineFirmwareTypeResponse;
   end;
-
-var
-  LimineFirmwareTypeRequest: TLimineFirmwareTypeRequest; external name '_limine_request_firmware_type';
 
 { ** Framebuffer Request **************************************************** }
 type
@@ -291,9 +254,6 @@ type
     Response: PLimineFramebufferResponse;
   end;
 
-var
-  LimineFramebufferRequest: TLimineFramebufferRequest; external name '_limine_request_framebuffer';
-
 { ** Higher Half Direct Map ************************************************* }
 type
   PLimineHigherHalfDirectMapResponse = ^TLimineHigherHalfDirectMapResponse;
@@ -307,9 +267,6 @@ type
     Revision: QWord;
     Response: PLimineHigherHalfDirectMapResponse;
   end;
-
-var
-  LimineHigherHalfDirectMapRequest: TLimineHigherHalfDirectMapRequest; external name '_limine_request_higher_half_direct_map';
 
 { ** Memory Map ************************************************************* }
 const
@@ -345,9 +302,6 @@ type
     Response: PLimineMemoryMapResponse;
   end;
 
-var
-  LimineMemoryMapRequest: TLimineMemoryMapRequest; external name '_limine_request_memory_map';
-
 { ** Module ***************************************************************** }
 const
   LIMINE_INTERNAL_MODULE_REQUIRED = 1;
@@ -377,9 +331,6 @@ type
     InternalModuleCount: QWord;
     InternalModules: ^ALimineInternalModule;
   end;
-
-var
-  LimineModuleRequest: TLimineModuleRequest; external name '_limine_request_module';
 
 { ** Multiprocessor ********************************************************* }
 const
@@ -432,9 +383,6 @@ type
     Flags: QWord;
   end;
 
-var
-  LimineMultiprocessorRequest: TLimineMultiprocessorRequest; external name '_limine_request_multiprocessor';
-
 { ** Paging Mode ************************************************************ }
 const
   LIMINE_PAGING_MODE_X86_64_4LVL    = 0;
@@ -474,9 +422,6 @@ type
     MinMode: QWord;
   end;
 
-var
-  LiminePagingModeRequest: TLiminePagingModeRequest; external name '_limine_request_paging_mode';
-
 { ** Stack Size ************************************************************* }
 type
   PLimineStackSizeResponse = ^TLimineStackSizeResponse;
@@ -491,16 +436,16 @@ type
     StackSize: QWord;
   end;
 
-var
-  LimineStackSizeRequest: TLimineStackSizeRequest; external name '_limine_request_stack_size';
-
 function BaseRevisionSupported: Boolean; inline;
 
 implementation
 
+var
+  BaseRevision: array [0..3] of QWord; external name '_limine_request_base_revision';
+
 function BaseRevisionSupported: Boolean;
 begin
-  BaseRevisionSupported := LimineBaseRevision[2] = 0;
+  BaseRevisionSupported := BaseRevision[2] = 0;
 end;
 
 end.

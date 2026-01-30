@@ -43,6 +43,12 @@ Running `make run-hdd` will build the kernel and a raw HDD image (equivalent to 
 
 For x86_64, the `run-bios` and `run-hdd-bios` targets are equivalent to their non `-bios` counterparts except that they boot `qemu` using the default SeaBIOS firmware instead of OVMF.
 
+### Usage
+
+See [UNIT.md](UNIT.md) for the Limine Unit.
+
+See [PROTOCOL.md](https://codeberg.org/Limine/limine-protocol/src/branch/trunk/PROTOCOL.md) for the Limine Protocol.
+
 ### Acknowledgments
 
 This template is based on [limine-c-template](https://codeberg.org/Limine/limine-c-template) by [@mintsuki](https://codeberg.org/Mintsuki).

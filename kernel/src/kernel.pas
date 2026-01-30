@@ -11,36 +11,39 @@ uses Limine;
 
 procedure Halt;
 begin
-    while true do asm
+  while true do asm
 {$if defined(CPUX86_64)}
-        hlt
+    hlt
 {$elseif defined(CPUAARCH64)}
-        wfi
+    wfi
 {$elseif defined(CPULOONGARCH64)}
-        idle 0
+    idle 0
 {$elseif defined(CPURISCV64)}
-        wfi
+    wfi
 {$endif defined(CPUX86_64)}
-    end;
+  end;
 end;
 
 var
-    I: Integer;
-    FramebufferPtr: PDWord;
+  I: Integer;
+  Framebuffer: TLimineFramebufferRequest; external name '_limine_request_framebuffer';
+  FramebufferPtr: PDWord;
 
 procedure Main; public name 'kmain'; noreturn;
 begin
-    if not Limine.BaseRevisionSupported then Halt;
+  if not Limine.BaseRevisionSupported then Halt;
 
-    if (LimineRequestFramebuffer.Response = nil) or
-       (LimineRequestFramebuffer.Response^.FramebufferCount = 0) then Halt;
-    
-    with LimineRequestFramebuffer.Response^.Framebuffers^[0] do begin
-        FramebufferPtr := PDWord(Address);
-        for I := 0 to 100 do FramebufferPtr[I * (Pitch div 4) + I] := $FFFFFF;
-    end;
+  if (Framebuffer.Response = nil) or
+     (Framebuffer.Response^.FramebufferCount = 0) then Halt;
 
-    Halt;
+  with Framebuffer.Response^.Framebuffers^[0] do begin
+    FramebufferPtr := PDWord(Address);
+
+    for I := 0 to 100 do
+        FramebufferPtr[I * (Pitch div 4) + I] := $FFFFFF;
+  end;
+
+  Halt;
 end;
 
 end.
