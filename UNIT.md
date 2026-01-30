@@ -1,6 +1,6 @@
 # Limine Unit
 
-The [limine.pas](kernel/src/limine.pas) file contains the types and constants described in the [Limine Protocol]((https://codeberg.org/Limine/limine-protocol/src/branch/trunk/PROTOCOL.md)).
+The [limine.pas](kernel/src/limine.pas) file contains the types and constants described in the [Limine Protocol](https://codeberg.org/Limine/limine-protocol/src/branch/trunk/PROTOCOL.md).
 
 The [limine.inc](kernel/src/limine.inc) file contains the requests which are enabled using define directives.
 
