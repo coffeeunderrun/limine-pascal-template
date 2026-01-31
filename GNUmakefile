@@ -151,8 +151,11 @@ limine/limine:
 		LDFLAGS="$(HOST_LDFLAGS)" \
 		LIBS="$(HOST_LIBS)"
 
+kernel/.deps-obtained:
+	./kernel/get-deps
+
 .PHONY: kernel
-kernel:
+kernel: kernel/.deps-obtained
 	$(MAKE) -C kernel
 
 $(IMAGE_NAME).iso: limine/limine kernel
